@@ -20,6 +20,7 @@ Current examples:
 - `skills/grill-me/`
 - `skills/make-interfaces-feel-better/`
 - `skills/pr-feedback/`
+- `skills/pr-prep/` (uses `thermo-nuclear-code-quality-review` and `pr`)
 - `skills/retro/`
 - `skills/simplify/`
 - `skills/stack/`
