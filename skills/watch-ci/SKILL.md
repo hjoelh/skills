@@ -9,11 +9,11 @@ Start with the PR URL or number the caller supplied. Otherwise resolve the check
 
 ## Wait for changes
 
-Use [the watcher](scripts/watch.py) from the installed skill directory with Python 3 and an authenticated GitHub CLI. Pass the base repository (including for fork PRs) and PR number. The first call returns immediately. It reports the current head, pending and failed checks, and a token identifying this observation. Inspect existing feedback on this first pass.
+Use [the watcher](scripts/watch.ts) from the installed skill directory with Bun and an authenticated GitHub CLI. Pass the base repository (including for fork PRs) and PR number. The first call returns immediately. It reports the current head, pending and failed checks, and a token identifying this observation. Inspect existing feedback on this first pass.
 
 ```sh
-python3 scripts/watch.py OWNER/REPO NUMBER
-python3 scripts/watch.py OWNER/REPO NUMBER --since TOKEN
+bun scripts/watch.ts OWNER/REPO NUMBER
+bun scripts/watch.ts OWNER/REPO NUMBER --since TOKEN
 ```
 
 While work is pending, use the second form with the **last token you processed**. The process polls every 30 seconds and stays silent between changes. Let the host wait for process completion or a background notification. Use `--interval SECONDS` to change the cadence. Each wait returns after 10 minutes by default (`--timeout SECONDS`); refresh and continue if work is outstanding. A timeout or API error is never a CI verdict.
