@@ -1,4 +1,4 @@
 interface:
   display_name: "PR Prep"
-  short_description: "Review and verify a change before publishing its PR"
-  default_prompt: "Use $pr-prep to review this change, apply worthwhile fixes, and open or update its pull request."
+  short_description: "Prepare a PR and follow CI and review feedback"
+  default_prompt: "Use $pr-prep to review this change, apply worthwhile fixes, open or update its pull request, and watch CI and review feedback through completion."
