@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watch CI"
+  short_description: "Follow PR checks and address review feedback"
+  default_prompt: "Use $watch-ci to watch this PR, fix related CI failures, and address review feedback."

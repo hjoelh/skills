@@ -20,13 +20,14 @@ Current examples:
 - `skills/grill-me/`
 - `skills/make-interfaces-feel-better/`
 - `skills/pr-feedback/`
-- `skills/pr-prep/` (uses `thermo-nuclear-code-quality-review` and `pr`)
+- `skills/pr-prep/` (uses `thermo-nuclear-code-quality-review`, `pr`, and `watch-ci`)
 - `skills/retro/`
 - `skills/simplify/`
 - `skills/stack/`
 - `skills/stack-with-graphite/`
 - `skills/thermo-nuclear-code-quality-review/`
 - `skills/verify-then-pr/`
+- `skills/watch-ci/`
 
 Each skill folder should contain:
 
