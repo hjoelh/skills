@@ -1,6 +1,6 @@
 ---
 name: watch-ci
-description: Watch an existing pull request's CI and review feedback through completion. Use for “watch CI”, “babysit this PR”, or the final step of PR prep. Fix related failures and address actionable comments unless the user requests monitoring only.
+description: Watch an existing pull request's CI and review feedback through completion. Use for “watch CI”, “babysit this PR”, or the final step of PR prep. Fix related failures and reply to every comment and resolve review threads unless the user requests monitoring only.
 ---
 
 # Watch CI
@@ -25,9 +25,16 @@ The watcher wakes on a different head or PR state, a changed set of failing chec
 ## Act on each update
 
 - Inspect the named failing jobs and their logs. For GitHub Actions use `gh run view RUN_ID --log-failed`; follow the check URL for external CI. Fix failures attributable to the PR, run affected local checks, and push verified fixes to its head branch. Retry transient jobs when justified. If logs or a base comparison establish an unrelated failure, record its evidence and continue with every other check and comment. Investigate unexplained failures.
-- Triage each new or edited comment against its full conversation and the current code, even when the thread is resolved or outdated. Resolution alone does not establish that a finding was read or fixed. For an already-addressed finding, carry its disposition forward without reopening the thread. Answer questions and address concrete feedback from humans and bots. Check for an existing reply or fix first. Cite pushed fixes, explain declined or partial suggestions, and resolve threads once addressed. Keep the PR description current, including the reasons for omitted suggestions.
 - After every push, inspect the new head. Check for newly registered workflows if no checks appear yet. Use the repository's workflow triggers and path filters to distinguish an expected run from a PR with no applicable CI. A merged or closed PR ends the watch; report outstanding items without pushing further changes.
+
+## Reply to every comment
+
+Handle existing, new, and edited comments before waiting again. Read each full conversation against the current code. Include humans and bots, even Vercel, duplicates, outdated or resolved threads, and findings outside the diff. Evidence that a check also fails on the base branch only affects the CI verdict. It never excuses skipping a comment.
+
+1. Track each comment by source and ID. Count an existing reply only if it covers the latest text. Exclude your own responses from the reply queue. A fix, resolved flag, or PR description alone never counts as a reply.
+2. Reply on GitHub in each inline thread. Answer questions, cite verified pushed fixes, or explain why a change was declined, deferred, or only partly applied. Acknowledge informational comments briefly. For review bodies and conversation comments, link the originals in a PR comment covering each item. Keep the PR description current.
+3. After confirming the reply, resolve each open review thread with GitHub's `resolveReviewThread` mutation. Check all pages of `pullRequest.reviewThreads` for thread IDs and `isResolved`. Leave already resolved threads resolved. Standalone comments have no resolve action.
 
 ## Finish
 
-Refresh the PR head, checks, and feedback after the last action. Continue if the head changed, an applicable check or automated review is pending, or actionable feedback remains. Return the PR link, final head, checks and review outcomes. Only call CI green when the applicable checks passed. Report confirmed unrelated failures with evidence, or explicitly say when there was no applicable CI. If outside help is needed, finish independent work first and name the blocker.
+After the last action, refresh the head and checks and run a full snapshot without `--since`. Verify every reply and recheck all thread resolutions on GitHub. Continue if the head changed, an applicable check or automated review is pending, a reply is missing, or a thread remains open. If blocked, link each outstanding item, explain why, and report the review as incomplete. Return the PR link, final head, checks and review outcomes. Only call CI green when the applicable checks passed. Report confirmed unrelated failures with evidence, or explicitly say when there was no applicable CI. If outside help is needed, finish independent work first and name the blocker.
