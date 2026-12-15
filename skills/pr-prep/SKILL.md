@@ -33,4 +33,6 @@ If either review made a suggestion you declined, deferred, or only partly applie
 
 ## 5. Watch CI and address review feedback
 
-Invoke `watch-ci` with the published PR URL and wait for its final outcome. If the host cannot invoke another skill, locate its installed instructions and follow them directly (`../watch-ci/SKILL.md` in this collection). Carry forward review decisions so existing feedback is handled once. Include the watcher's final head, checks, exceptions, and review outcomes in the handoff.
+Invoke `watch-ci` with the published PR URL and wait for its final outcome. If the host cannot invoke another skill, locate its installed instructions and follow them directly (`../watch-ci/SKILL.md` in this collection).
+
+Every human and bot comment on the PR requires a reply on GitHub, including feedback on unchanged code or failures reproduced on the base branch. Explain the decision even when no code changes. Resolve each review thread after replying. Before declaring prep complete, verify the replies and thread resolutions on GitHub. Include the final head, checks, exceptions, and review outcomes in the handoff. Link any blocked items and mark prep incomplete.
